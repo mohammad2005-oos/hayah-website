@@ -1,0 +1,9 @@
+# Local preview tools (only for this computer, not part of the website)
+.claude/
+Start preview.bat
+Publish changes.bat
+
+# Windows / editor clutter
+Thumbs.db
+desktop.ini
+.vscode/

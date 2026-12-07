@@ -39,6 +39,26 @@ const AR = {
   "who.people": "تعرّف على الفريق الذي يقف وراء حياة.",
   "who.partners": "المؤسسات التي تقف إلى جانبنا.",
   "who.volunteer": "قدّم من وقتك وانضم إلى الفريق.",
+  "partners.text": "من المبادرات المحلية إلى المؤسسات الدولية، نحن ممتنّون لكل شريك يساعدنا على الوصول إلى الأسر في غزة.",
+  "partners.lead": "هدفنا واضح: ألّا تواجه أي أسرة في غزة الحرب والنزوح وحدها.",
+  "partners.p1": "تؤدي شراكاتنا مع المؤسسات والهيئات والمبادرات، الكبيرة منها والصغيرة، دورًا أساسيًا في مساعدتنا على إيصال الإغاثة ودعم الأطفال وصون كرامة الإنسان.",
+  "partners.p2": "سواء كانت تمويلًا أو تبرعات عينية أو خبرات أو عملًا جنبًا إلى جنب في الميدان، فكل شراكة قادرة على تغيير حياة الناس.",
+  "partners.sub": "تعرّف على بعض المؤسسات والمبادرات التي تقف إلى جانبنا.",
+  "pf.all": "الكل",
+  "pf.local": "شركاء محليون",
+  "pf.intl": "شركاء دوليون",
+  "ptag.local": "شريك محلي",
+  "ptag.intl": "شريك دولي",
+  "partner.pef": "جمعية أصدقاء البيئة الفلسطينية",
+  "partner.prcs": "جمعية الهلال الأحمر الفلسطيني",
+  "partner.frontline": "منظمة فرونت لاين اليابانية",
+  "partner.oxfam": "أوكسفام",
+  "partner.qanateer": "فريق قناطير الخير الإغاثي",
+  "partner.basmet": "فريق بصمة أهل الخير الخيري",
+  "partner.wefaq": "جمعية وفاق لرعاية المرأة والطفل",
+  "partner.ihh": "هيئة الإغاثة الإنسانية التركية",
+  "partner.jica": "الوكالة اليابانية للتعاون الدولي (جايكا)",
+  "partner.efe": "مؤسسة التعليم من أجل التوظيف – فلسطين",
   "name.mohammed": "محمد محمد حرزالله",
   "bio.mohammed.1": "محمد محمد حرزالله، ناشط في العمل الإنساني والإغاثي، يمتلك خلفية في تكنولوجيا المعلومات وشبكات الحاسوب والدعم الفني، إلى جانب خبرات ميدانية في التوعية الصحية والعمل الإغاثي والتواصل المجتمعي وإدارة الأزمات والطوارئ.",
   "bio.mohammed.2": "عمل مع عدد من المؤسسات المحلية والدولية ضمن مشاريع ميدانية ومجتمعية، وشارك في دعم الفئات الأكثر هشاشة، بما في ذلك الأسر المتضررة والنازحة، مع اهتمام خاص بالدعم النفسي الأولي وتعزيز صمود المجتمعات وتمكين الشباب.",
@@ -135,6 +155,7 @@ const AR = {
 // Browser-tab titles for each page (<body data-page="...">)
 const PAGE_TITLES = {
   home:  { en: "Hayah Youth Team — Humanity never surrenders", ar: "فريق حياة الشبابي — الإنسانية لا تستسلم" },
+  partners: { en: "Our partners — Hayah Youth Team", ar: "شركاؤنا — فريق حياة الشبابي" },
   who: { en: "Who we are — Hayah Youth Team", ar: "من نحن — فريق حياة الشبابي" },
   stand: { en: "What we stand for — Hayah Youth Team", ar: "ما نؤمن به — فريق حياة الشبابي" },
   people: { en: "Our people — Hayah Youth Team", ar: "فريقنا — فريق حياة الشبابي" }
@@ -174,7 +195,22 @@ const onScroll = () => {
   const y = window.scrollY;
   if (y > 60) header.classList.add("scrolled");
   else if (y < 20) header.classList.remove("scrolled");
+  // orange reading-progress line under the header
+  const room = document.documentElement.scrollHeight - window.innerHeight;
+  header.style.setProperty("--progress", room > 0 ? Math.min(1, y / room).toFixed(4) : 0);
+  toTop?.classList.toggle("is-shown", y > 600);
 };
+
+// Floating "back to top" button
+const toTop = document.createElement("button");
+toTop.type = "button";
+toTop.className = "to-top";
+toTop.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const labelToTop = () => toTop.setAttribute("aria-label", document.documentElement.lang === "ar" ? "العودة إلى الأعلى" : "Back to top");
+labelToTop();
+document.getElementById("lang-btn").addEventListener("click", labelToTop);
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+document.body.appendChild(toTop);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
@@ -273,6 +309,52 @@ if (drawer) {
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   // Keep the panel in the chosen language if the language is switched while it's open
   document.getElementById("lang-btn").addEventListener("click", () => { if (openCard) fill(openCard); });
+}
+
+// Every page: blocks rise in one after another as they scroll into view
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const RISE = [
+  ".appeal-grid > *", ".about-photo", ".vision .container", ".section-title", ".work .card", ".goals-grid li",
+  ".quote-band blockquote", ".support-text", ".support-box", ".partner-intro", ".involve-card",
+  ".closing .container", ".contact-grid > *",
+  ".page-main > :not(ul)", ".section-cards > li", ".people-grid .person", ".side-menu",
+  ".partners-title", ".partners-sub", ".partner-filter", ".partner-grid .partner"
+].join(",");
+if ("IntersectionObserver" in window && !calm) {
+  const rise = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      // neighbours in the same row come in a little after each other
+      const delay = ([...el.parentElement.children].indexOf(el) % 4) * 90;
+      el.style.setProperty("--rise-delay", delay + "ms");
+      el.classList.add("has-risen");
+      rise.unobserve(el);
+      // once it has risen, drop the classes so hover and filter effects work normally
+      setTimeout(() => el.classList.remove("will-rise", "has-risen"), 700 + delay);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(RISE).forEach(el => { el.classList.add("will-rise"); rise.observe(el); });
+}
+
+// Our partners: the All / Local / International filter
+const partnerCards = [...document.querySelectorAll(".partner-grid .partner")];
+if (partnerCards.length) {
+  const filterBtns = document.querySelectorAll(".partner-filter button");
+  filterBtns.forEach(btn => btn.addEventListener("click", () => {
+    const want = btn.dataset.filter;
+    filterBtns.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    partnerCards.forEach(card => {
+      const show = want === "all" || card.dataset.type === want;
+      card.hidden = !show;
+      card.classList.remove("will-rise", "has-risen", "pop");
+      if (show && !calm) { void card.offsetWidth; card.classList.add("pop"); }
+    });
+  }));
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();

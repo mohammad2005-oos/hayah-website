@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our partners — Hayah Youth Team</title>
+  <meta name="description" content="The organisations and initiatives that stand with Hayah Youth Team to reach families in Gaza.">
+  <link rel="icon" href="assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Cairo:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=24">
+</head>
+<body data-page="partners">
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="Hayah Youth Team — home">
+      <img src="assets/logo-mark.png" alt="" class="logo-img">
+      <span class="logo-text" data-i18n="brand">Hayah<br>Youth Team</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <div class="nav-item has-drop">
+        <a href="who-we-are.html" data-i18n="nav.about">Who we are</a>
+        <div class="dropdown">
+          <a href="what-we-stand-for.html" data-i18n="drop.stand">What we stand for</a>
+          <a href="#" class="drop-empty" data-i18n="drop.story">Our story</a>
+          <a href="index.html#goals" data-i18n="nav.goals">Our goals</a>
+          <a href="our-people.html" data-i18n="drop.team">Our people</a>
+          <a href="our-partners.html" aria-current="page" data-i18n="drop.partners">Our partners</a>
+          <a href="#" class="drop-empty" data-i18n="drop.volunteer">Volunteer with us</a>
+        </div>
+      </div>
+      <a href="index.html#work" data-i18n="nav.work">What we do</a>
+      <a href="index.html#support" data-i18n="nav.support">Support us</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">العربية</button>
+      <a href="index.html#partner" class="btn btn-orange" data-i18n="cta.donate">Donate</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <img class="page-hero-img" src="assets/photo-placeholder.svg" alt="">
+  <div class="container page-hero-content">
+    <span class="page-eyebrow" data-i18n="nav.about">Who we are</span>
+    <h1 class="page-title" data-i18n="drop.partners">Our partners</h1>
+    <div class="page-hero-box">
+      <p data-i18n="partners.text">From local initiatives to international organisations, we are deeply grateful to every partner who helps us reach families in Gaza.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="page-body partners-intro">
+  <div class="container">
+    <div class="page-main who-intro">
+      <p class="page-lead" data-i18n="partners.lead">Our goal is clear: no family in Gaza should face war and displacement alone.</p>
+      <p data-i18n="partners.p1">Our partnerships with organisations, institutions and initiatives, big and small, play a vital role in helping us deliver relief, support children and protect people's dignity.</p>
+      <p data-i18n="partners.p2">Whether it is funding, in-kind donations, expertise or working side by side in the field, every partnership has the power to change lives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNER LOGOS (black band) ============ -->
+<section class="partners-band">
+  <div class="container">
+    <h2 class="partners-title" data-i18n="drop.partners">Our partners</h2>
+    <p class="partners-sub" data-i18n="partners.sub">Meet some of the organisations and initiatives that stand with us.</p>
+
+    <div class="partner-filter" role="group" aria-label="Filter partners">
+      <button type="button" class="is-active" aria-pressed="true" data-filter="all"><span data-i18n="pf.all">All</span> <span class="pf-count">10</span></button>
+      <button type="button" aria-pressed="false" data-filter="local"><span data-i18n="pf.local">Local partners</span> <span class="pf-count">6</span></button>
+      <button type="button" aria-pressed="false" data-filter="intl"><span data-i18n="pf.intl">International partners</span> <span class="pf-count">4</span></button>
+    </div>
+
+    <!-- To add a partner: copy one <li class="partner"> block.
+         Put the logo in assets/partners/ and point the <img> at it. Set data-type to "local" or "intl",
+         use the matching tag (ptag.local / ptag.intl), and update the numbers in the filter buttons.
+         Give the name and text their own data-i18n keys and add the Arabic to script.js. -->
+    <ul class="partner-grid">
+      <li class="partner" data-type="local">
+        <div class="partner-logo"><img src="assets/partners/pef.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.local">Local partner</span>
+        <h3 class="partner-name" data-i18n="partner.pef">Palestinian Environmental Friends</h3>
+      </li>
+      <li class="partner" data-type="local">
+        <div class="partner-logo"><img src="assets/partners/palestine-red-crescent.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.local">Local partner</span>
+        <h3 class="partner-name" data-i18n="partner.prcs">Palestine Red Crescent Society</h3>
+      </li>
+      <li class="partner" data-type="intl">
+        <div class="partner-logo"><img src="assets/partners/frontline.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.intl">International partner</span>
+        <h3 class="partner-name" data-i18n="partner.frontline">Frontline (Japan)</h3>
+      </li>
+      <li class="partner" data-type="intl">
+        <div class="partner-logo"><img src="assets/partners/oxfam.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.intl">International partner</span>
+        <h3 class="partner-name" data-i18n="partner.oxfam">Oxfam</h3>
+      </li>
+      <li class="partner" data-type="local">
+        <div class="partner-logo"><img src="assets/partners/qanateer-alkhair.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.local">Local partner</span>
+        <h3 class="partner-name" data-i18n="partner.qanateer">Qanateer Al-Khair Relief Team</h3>
+      </li>
+      <li class="partner" data-type="local">
+        <div class="partner-logo"><img src="assets/partners/basmet-ahl-alkhair.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.local">Local partner</span>
+        <h3 class="partner-name" data-i18n="partner.basmet">Basmet Ahl Al-Khair Charity Team</h3>
+      </li>
+      <li class="partner" data-type="local">
+        <div class="partner-logo"><img src="assets/partners/wefaq.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.local">Local partner</span>
+        <h3 class="partner-name" data-i18n="partner.wefaq">Wefaq Society for Women and Child Care</h3>
+      </li>
+      <li class="partner" data-type="intl">
+        <div class="partner-logo"><img src="assets/partners/ihh.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.intl">International partner</span>
+        <h3 class="partner-name" data-i18n="partner.ihh">IHH Humanitarian Relief Foundation</h3>
+      </li>
+      <li class="partner" data-type="intl">
+        <div class="partner-logo"><img src="assets/partners/jica.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.intl">International partner</span>
+        <h3 class="partner-name" data-i18n="partner.jica">JICA</h3>
+      </li>
+      <li class="partner" data-type="local">
+        <div class="partner-logo"><img src="assets/partners/efe-palestine.jpg" alt="" loading="lazy"></div>
+        <span class="partner-tag" data-i18n="ptag.local">Local partner</span>
+        <h3 class="partner-name" data-i18n="partner.efe">EFE Palestine</h3>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="logo logo-footer">
+        <img src="assets/logo-mark.png" alt="" class="logo-img">
+        <span class="logo-text" data-i18n="brand">Hayah<br>Youth Team</span>
+      </a>
+      <p class="footer-about" data-i18n="footer.about">Humanity first… dignity always.</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.links">Links</h4>
+      <a href="who-we-are.html" data-i18n="nav.about">Who we are</a>
+      <a href="index.html#work" data-i18n="nav.work">What we do</a>
+      <a href="index.html#goals" data-i18n="nav.goals">Our goals</a>
+      <a href="index.html#support" data-i18n="nav.support">Support us</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div>
+      <h4 data-i18n="footer.follow">Follow us</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">X</a>
+      <a href="#">Telegram</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> <span data-i18n="brandPlain">Hayah Youth Team</span>. <span data-i18n="footer.rights">All rights reserved.</span></span>
+  </div>
+</footer>
+
+<script src="script.js?v=18"></script>
+</body>
+</html>
