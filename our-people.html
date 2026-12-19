@@ -8,8 +8,8 @@
   <link rel="icon" href="assets/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100,400;100,600;100,700;125,800&family=Cairo:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Cairo:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body data-page="people">
 
@@ -33,7 +33,15 @@
           <a href="#" class="drop-empty" data-i18n="drop.volunteer">Volunteer with us</a>
         </div>
       </div>
-      <a href="index.html#work" data-i18n="nav.work">What we do</a>
+      <div class="nav-item has-drop wwd-drop">
+        <a href="index.html#work" data-i18n="nav.work">What we do</a>
+        <div class="dropdown">
+          <a href="emergency-relief.html" data-i18n="w1.title">Emergency relief</a>
+          <a href="support-for-children.html" data-i18n="w2.title">Support for children</a>
+          <a href="women-and-families.html" data-i18n="w3.title">Women &amp; families</a>
+          <a href="safe-spaces.html" data-i18n="w4.title">Safe spaces</a>
+        </div>
+      </div>
       <a href="index.html#support" data-i18n="nav.support">Support us</a>
       <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -52,7 +60,7 @@
 
 <!-- ============ PAGE HERO ============ -->
 <section class="page-hero">
-  <img class="page-hero-img" src="assets/photo-placeholder.svg" alt="">
+  <img class="page-hero-img" src="assets/our-people-hero.jpg" alt="Hayah Youth Team volunteers with children outside a tent, holding letters that spell Palestine">
   <div class="container page-hero-content">
     <span class="page-eyebrow" data-i18n="nav.about">Who we are</span>
     <h1 class="page-title" data-i18n="drop.team">Our people</h1>
@@ -99,20 +107,85 @@
 
       <h2 class="value-title" data-i18n="people.team">Our team</h2>
       <ul class="people-grid">
-        <li class="person">
-          <div class="person-photo"><span class="person-initials">?</span></div>
-          <h3 class="person-name" data-i18n="ph.name">Name</h3>
-          <p class="person-role" data-i18n="ph.role">Role</p>
+        <li class="person has-bio">
+          <div class="person-photo"><img src="assets/mohammad-alharazin.jpg" alt="" width="720" height="720"></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.harazin">Mohammad H. AlHarazin</button></h3>
+          <p class="person-role" data-i18n="role.harazin">Volunteer for Humanity | IT, Website Management &amp; Translation</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.harazin.1">Mohammad Hani AlHarazin is a humanitarian and community volunteer who contributes to Hayah Youth Team in Information Technology, website management, and translation. He uses his technical and linguistic skills to support humanitarian work and strengthen the team's digital presence and communication.</p>
+          <p data-i18n="bio.harazin.2">He contributes to managing and supporting technical and digital activities, websites, and digital content, alongside translation and language communication. His work helps highlight humanitarian initiatives and expand the reach of the team's mission among local and international audiences, institutions, and collaborators.</p>
+          <p data-i18n="bio.harazin.3">He believes that technology, digital media, and language are valuable tools in serving humanity, and that applying technical knowledge and skills to volunteer work helps strengthen communication, develop initiatives, and convey humanitarian messages to the world, promoting solidarity, cooperation, and giving.</p>
+          </div>
         </li>
-        <li class="person">
-          <div class="person-photo"><span class="person-initials">?</span></div>
-          <h3 class="person-name" data-i18n="ph.name">Name</h3>
-          <p class="person-role" data-i18n="ph.role">Role</p>
+        <li class="person has-bio">
+          <div class="person-photo"><img src="assets/noor-saad.jpg" alt="" width="720" height="720"></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.noor">Noor Ahmed Salem Saad</button></h3>
+          <p class="person-role" data-i18n="role.noor">Volunteer for Humanity | Recreation &amp; Awareness</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.noor.1">Noor Ahmed Salem Saad is a humanitarian and community volunteer with a degree in Education. She is passionate about humanitarian work and volunteerism and believes in the importance of education, awareness, and community activities in raising awareness and building individual capacities, particularly among children and vulnerable populations.</p>
+          <p data-i18n="bio.noor.2">At Hayah Youth Team, she contributes to facilitating recreational and awareness activities and participating in humanitarian and community initiatives aimed at creating positive and safe spaces, encouraging engagement and participation, and supporting affected communities through educational and awareness-based activities tailored to their needs.</p>
+          <p data-i18n="bio.noor.3">Her humanitarian work is driven by her belief that education, awareness, and volunteering are essential tools for building people and nurturing hope, and that standing by affected communities is a humanitarian responsibility that strengthens dignity and social cohesion.</p>
+          </div>
         </li>
-        <li class="person">
-          <div class="person-photo"><span class="person-initials">?</span></div>
-          <h3 class="person-name" data-i18n="ph.name">Name</h3>
-          <p class="person-role" data-i18n="ph.role">Role</p>
+        <li class="person has-bio">
+          <div class="person-photo"><img src="assets/nargis-alsudoudi.jpg" alt="" width="720" height="720"></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.nargis">Nargis Idris Al-Sudoudi</button></h3>
+          <p class="person-role" data-i18n="role.nargis">Volunteer for Humanity | Translation &amp; Language Communication</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.nargis.1">Nargis Idris Al-Sudoudi is a humanitarian and community volunteer with a degree in English Education. She is passionate about humanitarian work and volunteerism and uses her language skills to support communication, collaboration, and the wider reach of humanitarian messages.</p>
+          <p data-i18n="bio.nargis.2">At Hayah Youth Team, she contributes to translation and language communication, supporting humanitarian content and materials to help convey the team's mission and initiatives to international audiences and strengthen communication with institutions, partners, and collaborators from diverse linguistic backgrounds.</p>
+          <p data-i18n="bio.nargis.3">She believes that language is a bridge between people and cultures, and that translation in humanitarian work is more than transferring words; it is a means of amplifying the voices of those in need, promoting solidarity, and creating opportunities for cooperation and support among communities.</p>
+          </div>
+        </li>
+        <li class="person has-bio">
+          <div class="person-photo"><img src="assets/nada-alaker.jpg" alt="" width="720" height="720"></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.nada">Nada Talaat Al-Aker</button></h3>
+          <p class="person-role" data-i18n="role.nada">Volunteer for Humanity | Media &amp; Community Communication</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.nada.1">Nada Talaat Al-Aker is a humanitarian and community volunteer with an interest in humanitarian media and community communication. She believes in the role of media in highlighting humanitarian issues, sharing the realities of affected communities, and promoting awareness and solidarity with vulnerable populations.</p>
+          <p data-i18n="bio.nada.2">At Hayah Youth Team, she contributes to media activities by highlighting humanitarian initiatives, covering the team's efforts, and communicating its mission to the community. Her contribution supports the visibility of volunteer and humanitarian work and helps document initiatives aimed at supporting people and protecting their dignity.</p>
+          <p data-i18n="bio.nada.3">She believes humanitarian media goes beyond reporting events; it is a platform for amplifying people's voices, documenting their stories, raising awareness of their challenges, and highlighting initiatives that make a meaningful difference and inspire hope amid difficult circumstances.</p>
+          </div>
+        </li>
+        <li class="person has-bio">
+          <div class="person-photo"><span class="person-initials">SA</span></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.sarah">Sarah Ammar Abu Oweida</button></h3>
+          <p class="person-role" data-i18n="role.sarah">Volunteer for Humanity | Psychological Support &amp; First Aid</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.sarah.1">Sarah Ammar Abu Oweida is a humanitarian and community volunteer with a degree in Psychological Counseling and Support. She is passionate about providing psychosocial support to affected populations and believes in the importance of promoting mental well-being and offering support that helps individuals cope with difficult circumstances and crises.</p>
+          <p data-i18n="bio.sarah.2">At Hayah Youth Team, she contributes to psychological support and Psychological First Aid activities through initiatives aimed at promoting well-being, supporting affected individuals and communities, and helping create safe spaces that address psychosocial needs and foster feelings of safety, care, and inclusion.</p>
+          <p data-i18n="bio.sarah.3">She believes that psychosocial support is an essential component of humanitarian response, and that listening, emotional support, care, and promoting dignity and safety are important steps toward helping people overcome crises and regain hope.</p>
+          </div>
+        </li>
+        <li class="person has-bio">
+          <div class="person-photo"><img src="assets/raif-albayouk.jpg" alt="" width="720" height="720"></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.raif">Raif Suleiman Hassouna Al-Bayouk</button></h3>
+          <p class="person-role" data-i18n="role.raif">Volunteer for Humanity | Logistics</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.raif.1">Raif Suleiman Hassouna Al-Bayouk is a humanitarian and community volunteer who contributes to relief and volunteer work through his role in logistics coordination and organization at Hayah Youth Team, supporting the effective implementation of humanitarian initiatives and field activities.</p>
+          <p data-i18n="bio.raif.2">He contributes to coordinating logistical needs, supporting preparation, organization, and distribution processes, and facilitating humanitarian interventions in line with beneficiaries' needs and field requirements. His role reflects the importance of operational coordination and logistics in successful humanitarian response.</p>
+          <p data-i18n="bio.raif.3">He believes that successful humanitarian initiatives rely not only on ideas and resources, but also on organization, coordination, and teamwork. He recognizes that logistical efforts are essential to delivering assistance effectively while preserving beneficiaries' dignity and addressing their needs.</p>
+          </div>
+        </li>
+        <li class="person has-bio">
+          <div class="person-photo"><img src="assets/amer-saad.jpg" alt="" width="720" height="720"></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.amer">Amer Mahmoud Salem Saad</button></h3>
+          <p class="person-role" data-i18n="role.amer">Volunteer for Humanity | Education, Engagement &amp; Recreation</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.amer.1">Amer Mahmoud Salem Saad is a humanitarian and community volunteer with a degree in Business Administration. He is passionate about volunteerism and humanitarian initiatives and believes in the importance of educational and recreational activities in promoting community well-being, strengthening social connections, and creating positive spaces for individuals and children amid challenging circumstances.</p>
+          <p data-i18n="bio.amer.2">At Hayah Youth Team, he contributes to educational, recreational, and engagement activities and participates in community and relief initiatives aimed at supporting affected populations, encouraging community participation, and bringing moments of joy and hope to children and families facing humanitarian crises.</p>
+          <p data-i18n="bio.amer.3">He believes humanitarian action goes beyond providing material assistance; it also involves supporting people psychologically and socially, strengthening their ability to cope, and creating moments of hope and happiness amid challenges.</p>
+          </div>
+        </li>
+        <li class="person has-bio">
+          <div class="person-photo"><img src="assets/ibrahim-alqassas.jpg" alt="" width="720" height="720"></div>
+          <h3 class="person-name"><button type="button" class="person-open" aria-haspopup="dialog" data-i18n="name.ibrahim">Ibrahim Akram Al-Qassas</button></h3>
+          <p class="person-role" data-i18n="role.ibrahim">Volunteer for Humanity | Team Media Officer</p>
+          <div class="person-more" hidden>
+          <p data-i18n="bio.ibrahim.1">Ibrahim Akram Al-Qassas is a humanitarian and relief volunteer with an academic background in Social Sciences. He serves as the media contributor at Hayah Youth Team, using his photography and documentation skills to support the team's humanitarian mission and bring the experiences and struggles of affected communities to the world.</p>
+          <p data-i18n="bio.ibrahim.2">Passionate about humanitarian media and visual storytelling, he believes that images have the power to transcend borders and reach hearts. He uses his photography skills to document the humanitarian reality in Gaza, highlight the challenges faced by displaced people and affected families, and share their stories and needs in ways that promote awareness and international solidarity.</p>
+          <p data-i18n="bio.ibrahim.3">Through his media role, he seeks to highlight humanitarian initiatives, document volunteer efforts, and amplify humanitarian messages through visual media. He believes humanitarian journalism and photography are powerful tools for defending dignity and giving visibility to voices that might otherwise go unheard.</p>
+          </div>
         </li>
       </ul>
     </article>
@@ -174,6 +247,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=18"></script>
+<script src="script.js?v=26"></script>
 </body>
 </html>

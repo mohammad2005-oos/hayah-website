@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Cairo:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body data-page="home">
 
@@ -34,7 +34,15 @@
           <a href="#" class="drop-empty" data-i18n="drop.volunteer">Volunteer with us</a>
         </div>
       </div>
-      <a href="#work" data-i18n="nav.work">What we do</a>
+      <div class="nav-item has-drop wwd-drop">
+        <a href="#work" data-i18n="nav.work">What we do</a>
+        <div class="dropdown">
+          <a href="emergency-relief.html" data-i18n="w1.title">Emergency relief</a>
+          <a href="support-for-children.html" data-i18n="w2.title">Support for children</a>
+          <a href="women-and-families.html" data-i18n="w3.title">Women &amp; families</a>
+          <a href="safe-spaces.html" data-i18n="w4.title">Safe spaces</a>
+        </div>
+      </div>
       <a href="#support" data-i18n="nav.support">Support us</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -110,30 +118,30 @@
     <h2 class="section-title" data-i18n="work.title">What we do</h2>
     <div class="cards cards-4">
       <article class="card">
-        <div class="card-img"><img src="assets/photo-placeholder.svg" alt="" loading="lazy"></div>
+        <div class="card-img"><img src="assets/work-relief.jpg" alt="Food parcels of oil, eggs and canned goods prepared by Hayah Youth Team" loading="lazy"></div>
         <div class="card-body">
-          <h3 data-i18n="w1.title">Emergency relief</h3>
+          <h3><a class="card-link" href="emergency-relief.html" data-i18n="w1.title">Emergency relief</a></h3>
           <p data-i18n="w1.text">Food, water and essential supplies for affected and displaced families.</p>
         </div>
       </article>
       <article class="card">
-        <div class="card-img"><img src="assets/photo-placeholder.svg" alt="" loading="lazy"></div>
+        <div class="card-img"><img src="assets/work-children.jpg" alt="A smiling girl receiving a gift from Hayah Youth Team volunteers in a tent" loading="lazy"></div>
         <div class="card-body">
-          <h3 data-i18n="w2.title">Support for children</h3>
+          <h3><a class="card-link" href="support-for-children.html" data-i18n="w2.title">Support for children</a></h3>
           <p data-i18n="w2.text">Recreational activities and psychosocial care for children weighed down by trauma.</p>
         </div>
       </article>
       <article class="card">
-        <div class="card-img"><img src="assets/photo-placeholder.svg" alt="" loading="lazy"></div>
+        <div class="card-img"><img src="assets/work-families.jpg" alt="Hayah Youth Team volunteers carrying bags of aid to families" loading="lazy"></div>
         <div class="card-body">
-          <h3 data-i18n="w3.title">Women &amp; families</h3>
+          <h3><a class="card-link" href="women-and-families.html" data-i18n="w3.title">Women &amp; families</a></h3>
           <p data-i18n="w3.text">Raising awareness of health, social and humanitarian issues.</p>
         </div>
       </article>
       <article class="card">
-        <div class="card-img"><img src="assets/photo-placeholder.svg" alt="" loading="lazy"></div>
+        <div class="card-img"><img src="assets/work-safe-spaces.jpg" alt="Children in a Hayah Youth Team tent around a colourful play parachute, holding signs that say Our children are our life" loading="lazy"></div>
         <div class="card-body">
-          <h3 data-i18n="w4.title">Safe spaces</h3>
+          <h3><a class="card-link" href="safe-spaces.html" data-i18n="w4.title">Safe spaces</a></h3>
           <p data-i18n="w4.text">Safe, positive spaces for children, young people and the most vulnerable.</p>
         </div>
       </article>
@@ -287,6 +295,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=18"></script>
+<script src="script.js?v=26"></script>
 </body>
 </html>

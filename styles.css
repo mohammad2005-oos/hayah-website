@@ -240,8 +240,8 @@ html[lang="ar"] .page-main .person-name { font-family: "Cairo", sans-serif; }
 .person-photo img { transition: transform .45s ease, filter .45s ease; }
 .page-main .person-name { color: var(--orange); margin-bottom: 6px; }
 .page-main .person-role {
-  color: var(--black, #111); font-family: "Archivo", "Cairo", sans-serif; font-stretch: 125%; font-weight: 800;
-  text-transform: uppercase; letter-spacing: .06em; font-size: .92rem; line-height: 1.35;
+  color: var(--black, #111); font-family: "Bricolage Grotesque", "Archivo", "Cairo", sans-serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; font-size: .86rem; line-height: 1.5;
 }
 html[lang="ar"] .page-main .person-role { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: 1.02rem; }
 .person-open {
@@ -272,9 +272,10 @@ html[dir="rtl"] .person-drawer { transform: translateX(-100%); }
 .drawer-close:hover, .drawer-close:focus-visible { color: #111; transform: rotate(90deg); }
 .drawer-close:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .drawer-photo { width: 180px; aspect-ratio: 1; overflow: hidden; margin-bottom: 18px; border-bottom: 5px solid var(--orange); }
+.drawer-photo:empty { display: none; }
 .drawer-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .drawer-name { font-family: "Plus Jakarta Sans", "Cairo", sans-serif; font-weight: 800; font-size: 1.6rem; color: var(--orange); text-transform: none; margin: 0 0 4px; }
-.drawer-role { font-family: "Archivo", "Cairo", sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 1rem; margin: 0 0 28px; }
+.drawer-role { font-family: "Bricolage Grotesque", "Archivo", "Cairo", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; line-height: 1.5; font-size: 1rem; margin: 0 0 28px; }
 html[lang="ar"] .drawer-name, html[lang="ar"] .drawer-role { font-family: "Cairo", sans-serif; letter-spacing: 0; }
 .drawer-bio p { margin: 0 0 16px; line-height: 1.7; }
 @media (max-width: 600px) { .person-drawer { padding: 88px 24px 40px; } .drawer-close { top: 20px; inset-inline-end: 20px; } }
@@ -285,6 +286,40 @@ html[lang="ar"] .drawer-name, html[lang="ar"] .drawer-role { font-family: "Cairo
   .side-menu { position: static; border-top: 4px solid var(--blue); padding-top: 24px; }
   .page-body { padding: 48px 0 72px; }
 }
+/* ===== What we do pages (emergency-relief.html etc.) ===== */
+a.page-eyebrow { text-decoration: none; transition: background .2s, color .2s; }
+a.page-eyebrow:hover { background: var(--black); color: var(--white); }
+.help-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 0 0 8px; counter-reset: help; }
+.help-list li {
+  counter-increment: help; position: relative; background: var(--grey); padding: 18px 20px 18px 64px;
+  font-weight: 700; font-size: 1.05rem; line-height: 1.5; border-inline-start: 5px solid var(--orange);
+  transition: background .25s;
+}
+html[dir="rtl"] .help-list li { padding: 18px 64px 18px 20px; }
+.help-list li::before {
+  content: counter(help, decimal-leading-zero); position: absolute; inset-inline-start: 16px; top: 14px;
+  font-family: "Anton", sans-serif; font-size: 1.5rem; color: var(--orange); line-height: 1.2;
+}
+.help-list li:hover { background: #e9edf3; }
+.work-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.work-gallery:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+.work-gallery.is-single { grid-template-columns: 1fr; }
+.work-gallery figure { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; background: var(--grey); }
+.work-gallery.is-single figure { aspect-ratio: 16 / 9; }
+.work-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease, filter .45s ease; }
+.work-gallery figure:hover img { transform: scale(1.06); filter: brightness(.8); }
+.wwd-cta { background: var(--black); color: var(--white); padding: 64px 0; border-top: 6px solid var(--orange); }
+.wwd-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.wwd-cta-title { color: var(--orange); font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 8px; }
+html[lang="ar"] .wwd-cta-title { line-height: 1.5; }
+.wwd-cta p { font-size: 1.2rem; max-width: 620px; }
+.wwd-more .section-title { color: var(--black); }
+@media (max-width: 700px) {
+  .help-list { grid-template-columns: 1fr; }
+  .work-gallery, .work-gallery:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .work-gallery img, .help-list li { transition: none; } }
+
 .hero-btn:hover { transform: none; }
 
 /* ===== Don't forget Gaza (under hero) ===== */
@@ -512,6 +547,12 @@ html[lang="ar"] .value strong { font-weight: 900; line-height: 1.4; }
 .card:hover .card-img img { transform: scale(1.06); filter: brightness(.7); }
 .card h3 { text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: color .25s, text-decoration-color .25s; }
 .card:hover h3 { color: var(--orange); text-decoration-color: currentColor; }
+/* The card title links to its page; the link stretches over the whole card so it is all clickable */
+.card { position: relative; }
+.card-link { color: inherit; text-decoration: inherit; }
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-link:focus-visible { outline: none; }
+.card:has(.card-link:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px; }
 
 /* Home - Our goals: the box lights up and its number turns orange */
 .goals-grid li { transition: background .3s; }
