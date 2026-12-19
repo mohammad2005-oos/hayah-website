@@ -442,7 +442,11 @@ html[lang="ar"] .value strong { font-weight: 900; line-height: 1.4; }
 .contact-form input, .contact-form textarea { font: inherit; padding: 12px 14px; border: 2px solid #ccc; background: var(--white); }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--blue); }
 .contact-form .btn { justify-self: start; }
-.form-note { font-weight: 700; color: var(--blue); }
+.form-note { font-weight: 700; color: var(--blue); padding: 12px 14px; background: #eaf2fd; border-inline-start: 4px solid var(--blue); }
+.form-note[data-kind="ok"] { color: #12703a; background: #e6f6ec; border-color: #1f9d55; }
+.form-note[data-kind="error"] { color: #b3261e; background: #fdecea; border-color: var(--red); }
+.form-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form .btn:disabled { opacity: .6; cursor: wait; transform: none; }
 
 /* ===== Footer ===== */
 .site-footer { background: var(--black); color: var(--white); padding: 72px 0 0; }

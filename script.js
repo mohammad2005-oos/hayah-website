@@ -212,6 +212,7 @@ const AR = {
   "contact.title": "قف معنا",
   "contact.text": "هل تريد التبرع أو الشراكة أو دعم عملنا؟ أرسل لنا رسالة وسنرد عليك.",
   "contact.phone": "الهاتف / واتساب",
+  "contact.whatsapp": "راسلنا على واتساب",
   "contact.email": "البريد",
   "contact.address": "الموقع",
   "contact.addressValue": "غزة، فلسطين",
@@ -344,11 +345,41 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
 }));
 
 // Contact form (placeholder until it's connected to a real form service)
-document.getElementById("contact-form")?.addEventListener("submit", e => {
-  e.preventDefault();
-  e.target.reset();
-  document.getElementById("form-note").hidden = false;
-});
+// Contact form: sends the message to the team's email through Formspree (see the <form action> in index.html)
+const FORM_MSG = {
+  sending:  { en: "Sending your message…", ar: "جارٍ إرسال رسالتك…" },
+  thanks:   { en: "Thank you! Your message has been sent. We will be in touch soon.", ar: "شكرًا لك! تم إرسال رسالتك، وسنتواصل معك قريبًا." },
+  error:    { en: "Sorry, your message could not be sent. Please try again, or message us on WhatsApp.", ar: "عذرًا، لم نتمكن من إرسال رسالتك. حاول مرة أخرى، أو راسلنا على واتساب." },
+  notReady: { en: "Our message form is being set up. For now, please message us on WhatsApp.", ar: "نموذج المراسلة قيد الإعداد. يمكنك حاليًا مراسلتنا على واتساب." }
+};
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  const note = document.getElementById("form-note");
+  const sendBtn = document.getElementById("form-send");
+  const show = (key, kind) => {
+    note.textContent = FORM_MSG[key][current === "ar" ? "ar" : "en"];
+    note.dataset.kind = kind || "";
+    note.hidden = false;
+  };
+  contactForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (contactForm.action.includes("YOUR_FORM_ID")) { show("notReady", "error"); return; }
+    sendBtn.disabled = true;
+    show("sending");
+    try {
+      const res = await fetch(contactForm.action, {
+        method: "POST", body: new FormData(contactForm), headers: { Accept: "application/json" }
+      });
+      if (!res.ok) throw new Error(res.status);
+      contactForm.reset();
+      show("thanks", "ok");
+    } catch (err) {
+      show("error", "error");
+    } finally {
+      sendBtn.disabled = false;
+    }
+  });
+}
 
 // Our people: click a name or photo to open the slide-in details panel
 const drawer = document.getElementById("person-drawer");
