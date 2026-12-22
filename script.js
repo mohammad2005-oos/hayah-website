@@ -245,6 +245,17 @@ const TITLES = PAGE_TITLES[document.body.dataset.page] || PAGE_TITLES.home;
 const nodes = document.querySelectorAll("[data-i18n]");
 nodes.forEach(el => { el.dataset.en = el.innerHTML; });
 
+// Ready-made greeting that appears in WhatsApp when a visitor taps a WhatsApp link
+const WA_TEXT = {
+  en: "Hello Hayah Youth Team! I'm contacting you from your website.",
+  ar: "مرحبًا فريق حياة الشبابي! أتواصل معكم من خلال موقعكم الإلكتروني."
+};
+function setWhatsAppText(ar) {
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
+    a.href = a.href.split("?")[0] + "?text=" + encodeURIComponent(ar ? WA_TEXT.ar : WA_TEXT.en);
+  });
+}
+
 function setLang(lang) {
   const ar = lang === "ar";
   document.documentElement.lang = ar ? "ar" : "en";
@@ -254,6 +265,7 @@ function setLang(lang) {
     el.innerHTML = ar && AR[key] ? AR[key] : el.dataset.en;
   });
   document.getElementById("lang-btn").textContent = ar ? "English" : "العربية";
+  setWhatsAppText(ar);
   document.title = ar ? TITLES.ar : TITLES.en;
   try { localStorage.setItem("lang", ar ? "ar" : "en"); } catch (e) {}
 }
