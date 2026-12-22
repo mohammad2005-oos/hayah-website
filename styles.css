@@ -586,3 +586,41 @@ html[dir="rtl"] .side-menu a { background-position: 100% 100%; }
   .hero-img, .page-hero-img, .page-eyebrow, .hero-title, .page-title, .hero-box, .page-hero-box, .hero-btn { animation: none; }
   .card-img img, .goals-grid li, .goal-num, .involve-card, .section-card::after, .to-top, .to-top svg { transition: none; }
 }
+
+/* Floating WhatsApp circle (home page) — sits opposite the back-to-top button */
+.wa-float {
+  position: fixed; inset-inline-start: 22px; bottom: 22px; z-index: 40; width: 58px; height: 58px; border-radius: 50%;
+  background: #25d366; color: #fff; display: grid; place-items: center; text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .28); transition: transform .2s, box-shadow .2s;
+}
+.wa-float:hover { transform: scale(1.08); box-shadow: 0 8px 24px rgba(0, 0, 0, .32); }
+.wa-float:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wa-float-label {
+  position: absolute; inset-inline-start: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+  background: var(--black); color: #fff; font-weight: 700; font-size: .9rem; padding: .45em .8em; border-radius: 6px;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.wa-float:hover .wa-float-label, .wa-float:focus-visible .wa-float-label { opacity: 1; }
+@media (max-width: 600px) { .wa-float { width: 52px; height: 52px; inset-inline-start: 16px; bottom: 16px; } .wa-float svg { width: 27px; height: 27px; } }
+@media (hover: none) { .wa-float-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } .wa-float:hover { transform: none; } }
+
+/* WhatsApp circle motion: pops in, then a soft pulse ring and an occasional wiggle */
+.wa-float { animation: wa-pop .6s cubic-bezier(.34, 1.56, .64, 1) .8s backwards; }
+.wa-float::before, .wa-float::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1;
+  animation: wa-ring 2.4s ease-out 1.4s infinite;
+}
+.wa-float::after { animation-delay: 2.6s; }
+.wa-float svg { animation: wa-wiggle 6s ease-in-out 3s infinite; }
+.wa-float:hover::before, .wa-float:hover::after, .wa-float:hover svg { animation-play-state: paused; }
+@keyframes wa-pop { from { opacity: 0; transform: scale(0) rotate(-30deg); } to { opacity: 1; transform: none; } }
+@keyframes wa-ring { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes wa-wiggle {
+  0%, 84%, 100% { transform: rotate(0); }
+  87% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); }
+  93% { transform: rotate(-8deg); } 96% { transform: rotate(5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float, .wa-float svg, .wa-float::before, .wa-float::after { animation: none; }
+}
